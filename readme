@@ -1,0 +1,37 @@
+Simple Ass Runner - SAR
+=======================
+A tiny task runner
+
+Usage
+-----
+$ sar
+• build
+• clean
+• test
+
+$ sar build
+
+After running "sar build" it executes the command under build section in your "sarc" file
+
+Features
+--------
+Running commands by name
+Thats it. Nothing more
+
+Building
+--------
+$ make
+$ sudo make install
+
+Syntax
+------
+sar uses Makefile format here's an example "sarc":
+
+build:
+	gcc -o program main.c
+
+clean:
+	rm ./program
+
+test:
+	sh ./tests/general-test.sh
