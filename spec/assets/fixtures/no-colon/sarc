@@ -1,0 +1,4 @@
+not a task line
+build:
+	echo build-ran
+another stray line

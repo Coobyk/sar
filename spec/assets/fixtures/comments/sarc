@@ -1,0 +1,10 @@
+# top comment
+
+build: echo inline-build
+	 echo indented-second-line
+	echo tabbed-line
+# comment between
+	# indented-comment-line
+
+install :
+	echo spaced-name

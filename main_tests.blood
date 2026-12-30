@@ -1,0 +1,57 @@
+namespace sar
+
+test "parses tasks with continuation lines" {
+    let tasks = parse_tasks("build:\n\techo one\n\techo two\n\nclean: rm -f x\n# comment\n")
+    assert tasks.len() == 2
+    assert tasks[0].name == "build"
+    assert tasks[0].cmd == "echo one\necho two\n"
+    assert tasks[1].name == "clean"
+    assert tasks[1].cmd == " rm -f x\n"
+}
+
+test "keeps task name whitespace and duplicate names" {
+    let tasks = parse_tasks("install :\n\techo hi\ninstall :\n\techo bye\n")
+    assert tasks.len() == 2
+    assert tasks[0].name == "install "
+    assert tasks[1].name == "install "
+}
+
+test "ignores comments and lines without a colon" {
+    let tasks = parse_tasks("# top\nstray line\nbuild:\n")
+    assert tasks.len() == 1
+    assert tasks[0].name == "build"
+    assert tasks[0].cmd == ""
+}
+
+test "continuation before any task is parsed as a header" {
+    let tasks = parse_tasks("\techo orphan\n")
+    assert tasks.len() == 0
+}
+
+test "lists tasks with bullets" {
+    provide { std.sys.Host } {
+        provide { std.sys.Stdio.Capture } {
+            let tasks = parse_tasks("build:\n\tmake\ntest:\n\tmake test\n")
+            let code = dispatch(tasks, [])?
+            assert code == 0
+            assert std.sys.Stdio.Capture.stdout_text()? == "• build\n• test\n"
+        }
+    }
+}
+
+test "reports unknown task" {
+    provide { std.sys.Host } {
+        provide { std.sys.Stdio.Capture } {
+            let code = dispatch(parse_tasks("build:\n"), ["nope"])?
+            assert code == 1
+            assert std.sys.Stdio.Capture.stdout_text()? == "no such task found\n"
+        }
+    }
+}
+
+test "propagates task exit code" {
+    provide { std.sys.Host } {
+        let code = execute("exit 7")?
+        assert code == 7
+    }
+}

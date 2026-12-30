@@ -1,0 +1,9 @@
+build:
+	echo building
+	echo done
+
+clean:
+	rm -f program
+
+test:
+	echo testing

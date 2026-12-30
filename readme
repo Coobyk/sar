@@ -1,6 +1,6 @@
 Simple Ass Runner - SAR
 =======================
-A tiny task runner
+A tiny task runner written in Blood
 
 Usage
 -----
@@ -20,18 +20,28 @@ Thats it. Nothing more
 
 Building
 --------
-$ make
-$ sudo make install
+Requires Blood (tested with 0.0.24).
+
+$ blood build --release -o sar
+$ sudo install -m 755 sar /usr/local/bin/sar
+
+Or use sar itself:
+
+$ ./sar build
+$ ./sar test
+$ ./sar install
 
 Syntax
 ------
 sar uses Makefile format here's an example "sarc":
 
 build:
-	gcc -o program main.c
+	blood build --release -o sar
 
 clean:
-	rm ./program
+	rm -f sar
 
 test:
-	sh ./tests/general-test.sh
+	blood test
+
+See PARITY.md for the C-to-Blood port report and spec/ for the behavioral spec.

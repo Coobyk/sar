@@ -1,0 +1,5 @@
+Package {
+    name: "sar"
+    version: "0.1.0"
+    entry: "sar.main"
+}

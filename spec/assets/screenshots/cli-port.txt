@@ -1,0 +1,121 @@
+# Captured from the Blood port (blood 0.0.24, Linux x86_64)
+# Command: spec/assets/capture.sh ./sar
+
+### list basic
+$ (cd basic && sar )
+stdout: \342\200\242 build$
+\342\200\242 clean$
+\342\200\242 test$
+stderr: 
+exit: 0
+
+### run build
+$ (cd basic && sar build)
+stdout: building$
+done$
+stderr: 
+exit: 0
+
+### run unknown
+$ (cd basic && sar nope)
+stdout: no such task found$
+stderr: 
+exit: 1
+
+### extra args
+$ (cd basic && sar build extra)
+stdout: building$
+done$
+stderr: 
+exit: 0
+
+### no sarc
+$ (cd no-sarc && sar )
+stdout: no sarc file found$
+stderr: 
+exit: 1
+
+### empty list
+$ (cd empty && sar )
+stdout: 
+stderr: 
+exit: 0
+
+### comments list
+$ (cd comments && sar )
+stdout: \342\200\242 build$
+\342\200\242 install $
+stderr: 
+exit: 0
+
+### comments build
+$ (cd comments && sar build)
+stdout: inline-build$
+indented-second-line$
+tabbed-line$
+stderr: 
+exit: 0
+
+### comments install
+$ (cd comments && sar install)
+stdout: no such task found$
+stderr: 
+exit: 1
+
+### comments install-space
+$ (cd comments && sar install )
+stdout: spaced-name$
+stderr: 
+exit: 0
+
+### no-colon list
+$ (cd no-colon && sar )
+stdout: \342\200\242 build$
+stderr: 
+exit: 0
+
+### no-colon build
+$ (cd no-colon && sar build)
+stdout: build-ran$
+stderr: 
+exit: 0
+
+### dup list
+$ (cd dup && sar )
+stdout: \342\200\242 build$
+\342\200\242 build$
+stderr: 
+exit: 0
+
+### dup build
+$ (cd dup && sar build)
+stdout: first$
+stderr: 
+exit: 0
+
+### fail1
+$ (cd fail && sar fail1)
+stdout: out$
+stderr: err$
+exit: 1
+
+### fail3
+$ (cd fail && sar fail3)
+stdout: 
+stderr: 
+exit: 3
+
+### longline
+$ (cd longline && sar long)
+stdout: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA$
+stderr: 
+exit: 0
+
+### signal
+$ (cd signal && sar signal)
+stdout: 
+stderr: 
+exit: 137

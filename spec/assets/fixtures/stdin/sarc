@@ -1,0 +1,2 @@
+ask:
+	read x; echo got=$$x

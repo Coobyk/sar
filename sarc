@@ -1,5 +1,8 @@
 build:
-	cc -o sar sar.c -Wall -Wextra
+	blood build --release -o sar
+
+test:
+	blood test
 
 install:
-	mv sar /usr/local/bin/
+	install -m 755 sar /usr/local/bin/sar
